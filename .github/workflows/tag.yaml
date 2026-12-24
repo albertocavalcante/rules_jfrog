@@ -22,7 +22,8 @@ jobs:
       new-tag-version-type: ${{steps.ccv.outputs.new-tag-version-type}}
       recently-tagged: ${{steps.recent-tag.outputs.recently-tagged}}
     steps:
-      - uses: actions/checkout@v4
+      # smlx/ccv runs `git tag` and `git push --tags` with the token checkout persists.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 # zizmor: ignore[artipacked]
         with:
           # Need enough history to find the prior release tag
           fetch-depth: 0
